@@ -1,0 +1,41 @@
+# Base44 sandbox compose — runs the app from the cloned source with hot reload.
+services:
+  web:
+    image: node:22-bookworm
+    working_dir: /workspace
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${BASE44_PROJECT_ROOT}:/workspace
+      - node_modules:/workspace/node_modules
+      - data:/workspace/.data
+    environment:
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX=${BASE44_PUBLIC_HOST_SUFFIX}
+      - BASE44_SANDBOX_HOST_DOMAIN=${BASE44_SANDBOX_HOST_DOMAIN}
+      - NEXT_TELEMETRY_DISABLED=1
+      - DATA_DIR=/workspace/.data
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=1
+    env_file:
+      - path: /run/base44/app.env
+        required: false
+    command:
+      - sh
+      - -ec
+      - |
+        if [ ! -d node_modules/next ]; then
+          npm install --no-audit --no-fund
+        fi
+        exec npm run dev
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 180s
+    restart: on-failure
+
+volumes:
+  node_modules:
+  data:
