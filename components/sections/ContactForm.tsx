@@ -12,6 +12,9 @@ const FIELDS: { name: FieldName; label: string; type: string; placeholder: strin
   { name: "subject", label: "Subject", type: "text", placeholder: "A new product site" },
 ];
 
+const INPUT =
+  "mt-2 w-full rounded-xl border bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/25 focus:border-[#7c3aed]";
+
 export function ContactForm() {
   const [values, setValues] = useState<Record<FieldName, string>>({
     name: "",
@@ -72,16 +75,16 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-2xl border border-mint/40 bg-mint/5 p-8 text-center">
-        <CheckCircle2 className="mx-auto size-7 text-mint" />
-        <h3 className="mt-4 text-[17px] font-semibold tracking-tight">Message received</h3>
-        <p className="mx-auto mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted">
+      <div className="rounded-2xl border border-[#7c3aed]/40 bg-[#7c3aed]/10 p-8 text-center">
+        <CheckCircle2 className="mx-auto size-7 text-[#c084fc]" />
+        <h3 className="mt-4 text-base font-semibold text-white">Message received</h3>
+        <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-white/50">
           Thanks for reaching out — it landed in the inbox and will get a reply shortly.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 rounded-full border border-line px-4 py-2 text-[12.5px] text-muted transition-colors hover:text-fg"
+          className="mt-6 rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-white/60 transition-colors hover:border-white/20 hover:text-white"
         >
           Send another
         </button>
@@ -110,7 +113,7 @@ export function ContactForm() {
       />
 
       <div>
-        <label htmlFor="message" className="mono-label">
+        <label htmlFor="message" className="text-[10px] tracking-[0.2em] text-white/30 uppercase">
           Message
         </label>
         <textarea
@@ -121,10 +124,7 @@ export function ContactForm() {
           placeholder="What are you building, and what do you need from me?"
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
-          className={cn(
-            "mt-2 w-full resize-y rounded-xl border bg-surface/40 px-4 py-3 text-[14px] outline-none transition-colors placeholder:text-muted/70 focus:border-accent",
-            errors.message ? "border-red-500/60" : "border-line",
-          )}
+          className={cn(INPUT, "resize-y", errors.message ? "border-red-500/60" : "border-white/10")}
         />
         {errors.message && (
           <p id="message-error" className="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-red-400">
@@ -134,7 +134,7 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p className="flex items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-500/5 px-3 py-2 text-[12px] text-red-400">
+        <p className="flex items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-500/5 px-3 py-2 text-xs text-red-400">
           <AlertCircle className="size-3.5" /> {serverError}
         </p>
       )}
@@ -142,7 +142,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-[13.5px] font-medium text-bg transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+        className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a855f7] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:shadow-xl hover:shadow-[#7c3aed]/30 disabled:opacity-60"
       >
         {status === "sending" ? (
           <>
@@ -150,7 +150,7 @@ export function ContactForm() {
           </>
         ) : (
           <>
-            Send message
+            Let&apos;s Talk
             <Send className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </>
         )}
@@ -178,7 +178,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="mono-label">
+      <label htmlFor={name} className="text-[10px] tracking-[0.2em] text-white/30 uppercase">
         {label}
       </label>
       <input
@@ -190,10 +190,7 @@ function Field({
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={cn(
-          "mt-2 w-full rounded-xl border bg-surface/40 px-4 py-3 text-[14px] outline-none transition-colors placeholder:text-muted/70 focus:border-accent",
-          error ? "border-red-500/60" : "border-line",
-        )}
+        className={cn(INPUT, error ? "border-red-500/60" : "border-white/10")}
       />
       {error && (
         <p id={`${name}-error`} className="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-red-400">

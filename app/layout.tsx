@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Kanit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 
-const display = Inter_Tight({
+const display = Kanit({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-display",
   display: "swap",
 });
@@ -20,19 +21,17 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://code-with-caleb.exa
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Caleb — Frontend Developer & UI/UX Designer",
-    template: "%s · Code With Caleb",
+    default: "Caleb — Frontend Developer",
+    template: "%s · Caleb",
   },
   description:
-    "Ashele Caleb Olusegun — frontend developer and UI/UX designer building modern, interactive digital experiences with React, Next.js and Three.js.",
+    "Ashele Caleb Olusegun — frontend developer building clean, modern and responsive websites with great user experiences.",
   keywords: [
     "Caleb",
     "Ashele Caleb Olusegun",
     "frontend developer",
-    "UI/UX designer",
     "React developer",
-    "Next.js developer",
-    "3D portfolio",
+    "portfolio",
     "Nigeria developer",
   ],
   authors: [{ name: "Ashele Caleb Olusegun" }],
@@ -40,24 +39,20 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Code With Caleb",
-    title: "Caleb — Frontend Developer & UI/UX Designer",
-    description:
-      "Building digital experiences that matter. An immersive 3D portfolio of frontend engineering and interface design.",
+    siteName: "Caleb",
+    title: "Caleb — Frontend Developer",
+    description: "Building digital experiences that matter.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Caleb — Frontend Developer & UI/UX Designer",
+    title: "Caleb — Frontend Developer",
     description: "Building digital experiences that matter.",
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f1" },
-  ],
+  themeColor: "#0d0d0d",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@type": "Person",
               name: "Ashele Caleb Olusegun",
               alternateName: "Caleb",
-              jobTitle: "Frontend Developer & UI/UX Designer",
+              jobTitle: "Frontend Developer",
               url: siteUrl,
               sameAs: [
                 "https://github.com/ashele1234",

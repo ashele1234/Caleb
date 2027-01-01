@@ -1,111 +1,152 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
-import { readDb } from "@/lib/store";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { SkillOrbit } from "@/components/sections/SkillOrbit";
-import { Reveal, SectionHeading } from "@/components/ui/Reveal";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Skills",
   description:
-    "The technologies Caleb works with — frontend, backend, design and tooling. No invented proficiency scores, just the stack in practice.",
+    "The technologies Caleb works with — HTML, CSS, JavaScript, TypeScript, React, Tailwind, Git, Figma and more.",
 };
 
-export default async function SkillsPage() {
-  const { skillGroups } = await readDb();
+const TECHNOLOGIES = [
+  { abbr: "H5", name: "HTML5" },
+  { abbr: "CS", name: "CSS3" },
+  { abbr: "JS", name: "JavaScript" },
+  { abbr: "TS", name: "TypeScript" },
+  { abbr: "Re", name: "React" },
+  { abbr: "TW", name: "Tailwind" },
+  { abbr: "Sa", name: "Sass" },
+  { abbr: "Gi", name: "Git" },
+  { abbr: "Fi", name: "Figma" },
+  { abbr: "Vi", name: "Vite" },
+];
 
+const PROFICIENCY = [
+  { name: "React", value: 90 },
+  { name: "JavaScript", value: 85 },
+  { name: "CSS / Tailwind", value: 92 },
+  { name: "TypeScript", value: 78 },
+  { name: "Figma", value: 75 },
+  { name: "Git", value: 70 },
+];
+
+const TRAITS = ["Problem Solver", "Clean Code", "Fast Learner", "Team Player"];
+
+const TOOLKIT = [
+  { name: "React / Next.js", value: 90 },
+  { name: "JavaScript / TypeScript", value: 85 },
+  { name: "HTML / CSS", value: 95 },
+  { name: "Tailwind CSS", value: 80 },
+  { name: "UI/UX & Figma", value: 75 },
+];
+
+function Bar({ name, value }: { name: string; value: number }) {
+  return (
+    <div>
+      <div className="flex items-center justify-between text-sm">
+        <span className="font-medium text-white/80">{name}</span>
+        <span className="text-xs text-[#a855f7]">{value}%</span>
+      </div>
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/8">
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a855f7]"
+          style={{ width: `${value}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function SkillsPage() {
   return (
     <>
-      <PageHeader
-        label="Skills"
-        title={
-          <>
-            Technologies
-            <br />
-            <span className="text-muted">I work with.</span>
-          </>
-        }
-        intro="Modern tools used to build fast, scalable and beautiful web applications. Grouped by where they sit in the process — not scored with invented percentages."
-      />
+      {/* ------------------------------------------------------------------ */}
+      {/* Technologies                                                        */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="relative px-5 pt-28 pb-20 sm:px-8 md:px-12">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(700px at 80% 0%, rgba(124, 58, 237, 0.10), transparent 70%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto w-full max-w-7xl">
+          <span className="text-xs font-semibold tracking-[0.2em] text-[#a855f7] uppercase">
+            My Skills
+          </span>
+          <h2 className="mt-4 max-w-2xl text-4xl font-black leading-tight text-white sm:text-5xl">
+            Technologies I <span className="text-[#a855f7]">work with</span>
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/50">
+            I use modern technologies to build fast, scalable and beautiful web applications.
+          </p>
 
-      <section className="mx-auto w-full max-w-[1440px] px-5 pb-8 sm:px-8">
-        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr]">
-          <Reveal>
-            <SkillOrbit groups={skillGroups} />
-          </Reveal>
-
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-            {skillGroups.map((group, index) => (
-              <Reveal key={group.id} delay={index * 0.05}>
-                <div className="h-full bg-bg p-6 transition-colors hover:bg-surface">
-                  <div className="flex items-baseline justify-between">
-                    <h2 className="text-[14.5px] font-semibold tracking-tight">{group.title}</h2>
-                    <span className="font-mono text-[9px] tracking-[0.18em] text-muted">
-                      {String(group.skills.length).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{group.blurb}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {group.skills.map((skill) => (
-                      <span
-                        key={skill.name}
-                        className="rounded-full border border-line px-2 py-0.5 font-mono text-[9.5px] tracking-[0.06em] text-muted uppercase"
-                      >
-                        {skill.name}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
+          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {TECHNOLOGIES.map((tech) => (
+              <div
+                key={tech.name}
+                className="group flex flex-col items-center gap-3 rounded-2xl border border-white/8 bg-white/[0.02] px-4 py-6 transition-all duration-300 hover:border-[#7c3aed]/40 hover:bg-[#7c3aed]/5"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#7c3aed] to-[#a855f7] text-sm font-black text-white transition-transform duration-300 group-hover:scale-105">
+                  {tech.abbr}
+                </span>
+                <span className="text-sm font-medium text-white/70">{tech.name}</span>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8">
-        <Reveal>
-          <SectionHeading
-            label="In practice"
-            title={
-              <>
-                How the stack
-                <br />
-                <span className="text-muted">shows up in the work.</span>
-              </>
-            }
-          />
-        </Reveal>
-
-        <div className="mt-12 space-y-px overflow-hidden rounded-2xl border border-line bg-line">
-          {skillGroups.map((group, index) => (
-            <Reveal key={group.id} delay={index * 0.04}>
-              <div className="grid gap-4 bg-bg p-6 sm:grid-cols-[220px_1fr] sm:items-baseline sm:p-8">
-                <div>
-                  <span className="font-mono text-[9.5px] tracking-[0.2em] text-accent">
-                    0{index + 1}
-                  </span>
-                  <h3 className="mt-1.5 text-[16px] font-semibold tracking-tight">{group.title}</h3>
-                </div>
-                <p className="text-[14px] leading-relaxed text-muted">{group.blurb}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={0.1}>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface/40 p-6">
-            <p className="max-w-lg text-[13.5px] leading-relaxed text-muted">
-              Learning is continuous here — the current focus is backend engineering: data modelling,
-              authentication and API design.
-            </p>
-            <MagneticButton href="/journey" variant="outline">
-              See the journey <ArrowUpRight className="size-3.5" />
-            </MagneticButton>
+      {/* ------------------------------------------------------------------ */}
+      {/* Proficiency                                                         */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="px-5 pb-20 sm:px-8 md:px-12">
+        <div className="mx-auto w-full max-w-7xl rounded-3xl border border-white/8 bg-white/[0.02] p-6 sm:p-10">
+          <span className="text-xs font-semibold tracking-[0.2em] text-[#a855f7] uppercase">
+            Proficiency
+          </span>
+          <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl">Skill overview</h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {PROFICIENCY.map((item) => (
+              <Bar key={item.name} {...item} />
+            ))}
           </div>
-        </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Toolkit                                                             */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="px-5 pb-28 sm:px-8 md:px-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-2">
+          <div>
+            <span className="text-xs font-semibold tracking-[0.2em] text-[#a855f7] uppercase">
+              My Skills
+            </span>
+            <h2 className="mt-4 text-3xl font-black leading-tight text-white sm:text-4xl">
+              My technical <span className="text-[#a855f7]">toolkit</span>
+            </h2>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-white/50">
+              I love working with modern technologies to build efficient and scalable products.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {TRAITS.map((trait) => (
+                <span
+                  key={trait}
+                  className="rounded-full border border-[#7c3aed]/30 bg-[#7c3aed]/10 px-3 py-1.5 text-xs font-medium text-[#c084fc]"
+                >
+                  {trait}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-5 rounded-3xl border border-white/8 bg-white/[0.02] p-6 sm:p-8">
+            {TOOLKIT.map((item) => (
+              <Bar key={item.name} {...item} />
+            ))}
+          </div>
+        </div>
       </section>
     </>
   );

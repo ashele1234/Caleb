@@ -1,13 +1,12 @@
-import { readDb } from "@/lib/store";
-import { SiteChrome } from "@/components/layout/SiteChrome";
+import { SiteHeader } from "@/components/site/SiteHeader";
 
-export const dynamic = "force-dynamic";
-
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const db = await readDb();
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <SiteChrome projects={db.projects} posts={db.posts}>
-      {children}
-    </SiteChrome>
+    <div className="min-h-screen bg-[#0d0d0d] text-white">
+      <SiteHeader />
+      <main id="main" className="overflow-x-clip">
+        {children}
+      </main>
+    </div>
   );
 }
