@@ -1,203 +1,179 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ArrowUpRight, Download } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Code2, Gauge, LayoutTemplate } from "lucide-react";
 import { readDb } from "@/lib/store";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Reveal, SectionHeading } from "@/components/ui/Reveal";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Ashele Caleb Olusegun — a frontend developer and UI/UX designer from Nigeria building modern, responsive digital products.",
+    "Ashele Caleb Olusegun — a frontend developer from Nigeria building responsive, user-friendly and performance-driven websites.",
 };
 
-const WHAT_I_DO = [
+const STATS = [
+  { value: "02+", label: "Years Experience" },
+  { value: "15+", label: "Projects Completed" },
+  { value: "10+", label: "Happy Clients" },
+  { value: "05+", label: "Technologies" },
+];
+
+const SERVICES = [
   {
-    title: "Frontend development",
-    body: "Building pixel-precise, responsive and interactive interfaces with React, Next.js and Tailwind CSS.",
+    icon: Code2,
+    title: "Frontend Development",
+    body: "Building pixel-perfect, responsive and interactive interfaces.",
   },
   {
-    title: "UI/UX implementation",
-    body: "Turning design intent into working product — hierarchy, spacing, states and the details in between.",
+    icon: LayoutTemplate,
+    title: "UI/UX Implementation",
+    body: "Converting designs into beautiful and user-friendly websites.",
   },
   {
-    title: "Performance & accessibility",
-    body: "Writing lean code that loads fast, reads clearly and works for keyboards, screen readers and slow networks.",
+    icon: Gauge,
+    title: "Performance Optimized",
+    body: "Writing optimized code for fast loading and best performance.",
   },
 ];
 
 export default async function AboutPage() {
   const { profile } = await readDb();
 
+  const facts = [
+    { label: "Name", value: profile.name },
+    { label: "Location", value: profile.location },
+    { label: "Experience", value: "2+ Years" },
+    { label: "Email", value: profile.email },
+  ];
+
   return (
     <>
-      <PageHeader
-        label="About me"
-        title={
-          <>
-            Crafting clean code
-            <br />
-            <span className="text-muted">&amp; seamless experiences.</span>
-          </>
-        }
-        intro="I specialise in building modern web applications with React, Tailwind CSS and JavaScript. I focus on writing clean, maintainable code and delivering exceptional user experiences."
-        meta={[
-          { label: "Name", value: profile.name },
-          { label: "Location", value: profile.location },
-          { label: "Discipline", value: "Frontend + Design" },
-          { label: "Email", value: profile.email },
-        ]}
-      />
+      {/* ------------------------------------------------------------------ */}
+      {/* Intro                                                               */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="relative px-5 pt-28 pb-20 sm:px-8 md:px-12">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(700px at 15% 0%, rgba(124, 58, 237, 0.10), transparent 70%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2">
+          <div>
+            <span className="text-xs font-semibold tracking-[0.2em] text-[#a855f7] uppercase">
+              About Me
+            </span>
+            <h2 className="mt-4 text-4xl font-black leading-tight text-white sm:text-5xl">
+              Get to <span className="text-[#a855f7]">know me</span>
+            </h2>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-white/50">
+              I&apos;m a passionate Frontend Developer with a strong focus on building responsive,
+              user-friendly and performance-driven websites. I enjoy turning ideas into real products
+              that people love.
+            </p>
 
-      <section className="mx-auto w-full max-w-[1440px] px-5 pb-8 sm:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-start">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-2xl border border-line">
-              <Image
-                src={profile.photo}
-                alt={`${profile.professionalName} — portrait`}
-                width={900}
-                height={1100}
-                priority
-                className="h-auto w-full object-cover"
-                sizes="(max-width: 1024px) 100vw, 45vw"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent" />
-              <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-3">
-                <div className="rounded-xl border border-line bg-bg/70 px-3.5 py-2.5 backdrop-blur-md">
-                  <p className="mono-label !text-[8.5px]">Currently</p>
-                  <p className="mt-0.5 text-[12.5px] font-medium">Frontend Developer</p>
+            <dl className="mt-8 grid max-w-lg grid-cols-2 gap-4">
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3"
+                >
+                  <dt className="text-[10px] tracking-[0.2em] text-white/30 uppercase">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 truncate text-sm font-medium text-white/80">{fact.value}</dd>
                 </div>
-                <div className="rounded-xl border border-accent/40 bg-accent/15 px-3.5 py-2.5 backdrop-blur-md">
-                  <p className="mono-label !text-[8.5px] !text-fg/70">Studying</p>
-                  <p className="mt-0.5 text-[12.5px] font-medium">Full-stack engineering</p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div className="space-y-5">
-              <p className="mono-label">The short version</p>
-              <p className="text-[17px] leading-relaxed tracking-tight balance">{profile.intro}</p>
-              {profile.story.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)} className="text-[14.5px] leading-relaxed text-muted">
-                  {paragraph}
-                </p>
               ))}
-              <div className="flex flex-wrap gap-3 pt-2">
-                <MagneticButton href="/cv" variant="outline">
-                  <Download className="size-4" /> Download CV
-                </MagneticButton>
-                <MagneticButton href="/contact" variant="ghost" className="!px-3">
-                  Get in touch <ArrowUpRight className="size-3.5" />
-                </MagneticButton>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            </dl>
 
-      {/* Philosophy */}
-      <section className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8">
-        <Reveal>
-          <figure className="relative overflow-hidden rounded-3xl border border-line bg-surface/50 px-6 py-14 sm:px-14">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-50"
-              style={{ background: "radial-gradient(700px circle at 20% 0%, var(--glow), transparent 70%)" }}
-            />
-            <p className="mono-label relative">Philosophy</p>
-            <blockquote className="headline relative mt-6 max-w-4xl text-[clamp(1.35rem,3vw,2.4rem)]">
-              “{profile.philosophy}”
-            </blockquote>
-          </figure>
-        </Reveal>
-      </section>
+            <Link
+              href="/contact"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a855f7] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:shadow-xl hover:shadow-[#7c3aed]/30"
+            >
+              More About Me
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
 
-      {/* What I do */}
-      <section className="border-y border-line bg-surface/30">
-        <div className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8">
-          <Reveal>
-            <SectionHeading
-              label="What I do"
-              title={
-                <>
-                  Three things,
-                  <br />
-                  <span className="text-muted">done properly.</span>
-                </>
-              }
+          <div className="relative mx-auto w-full max-w-[360px]">
+            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#7c3aed]/25 via-transparent to-[#a855f7]/20 blur-2xl" />
+            <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-br from-[#7c3aed]/50 to-[#a855f7]/30" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={profile.photo}
+              alt={profile.name}
+              className="relative aspect-[4/5] w-full rounded-3xl object-cover"
             />
-          </Reveal>
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {WHAT_I_DO.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.06}>
-                <div className="h-full rounded-2xl border border-line bg-bg p-7 transition-colors hover:bg-surface">
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-accent">
-                    0{index + 1}
-                  </span>
-                  <h3 className="mt-5 text-[16px] font-semibold tracking-tight">{item.title}</h3>
-                  <p className="mt-2.5 text-[13px] leading-relaxed text-muted">{item.body}</p>
-                </div>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* Approach */}
-      <section className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-          <Reveal>
-            <SectionHeading
-              label="Approach"
-              title={
-                <>
-                  How I solve
-                  <br />
-                  <span className="text-muted">the problem.</span>
-                </>
-              }
-              intro="A short, repeatable process — because good outcomes are rarely accidental."
-            />
-          </Reveal>
-          <ol className="space-y-px overflow-hidden rounded-2xl border border-line bg-line">
-            {profile.approach.map((step, index) => (
-              <Reveal key={step} delay={index * 0.05}>
-                <li className="flex gap-5 bg-bg p-6 transition-colors hover:bg-surface">
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-muted">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <p className="text-[14px] leading-relaxed">{step}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
+      {/* ------------------------------------------------------------------ */}
+      {/* Stats                                                               */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="px-5 sm:px-8 md:px-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-4 rounded-3xl border border-white/8 bg-white/[0.02] p-6 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="flex flex-col justify-center">
+            <p className="text-2xl font-black text-white">{profile.professionalName}</p>
+            <p className="mt-1 text-xs text-white/40">Frontend Developer</p>
+          </div>
+          {STATS.map((stat) => (
+            <div key={stat.label} className="rounded-2xl border border-white/5 bg-[#111] px-5 py-4">
+              <p className="bg-gradient-to-r from-[#7c3aed] to-[#c084fc] bg-clip-text text-2xl font-black text-transparent">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-[11px] tracking-wide text-white/40">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Values */}
-      <section className="border-t border-line bg-surface/30">
-        <div className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8">
-          <Reveal>
-            <SectionHeading label="Values" title="What I hold to." />
-          </Reveal>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {profile.values.map((value, index) => (
-              <Reveal key={value.title} delay={index * 0.04}>
-                <div className="h-full bg-bg p-7 transition-colors hover:bg-surface">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-[15px] font-semibold tracking-tight">{value.title}</h3>
-                    <span className="size-1.5 rounded-full bg-mint" aria-hidden />
+      {/* ------------------------------------------------------------------ */}
+      {/* What I do                                                           */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="px-5 py-24 sm:px-8 md:px-12">
+        <div className="mx-auto w-full max-w-7xl">
+          <span className="text-xs font-semibold tracking-[0.2em] text-[#a855f7] uppercase">
+            About Me
+          </span>
+          <h2 className="mt-4 max-w-2xl text-3xl font-black leading-tight text-white sm:text-4xl">
+            Crafting clean code &amp; <span className="text-[#a855f7]">seamless experiences.</span>
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/50">
+            I specialise in building modern web applications using React, Tailwind CSS and
+            JavaScript. I focus on writing clean, maintainable code and delivering exceptional user
+            experiences.
+          </p>
+
+          <div className="mt-12 grid gap-12 lg:grid-cols-2">
+            <div className="space-y-4">
+              {SERVICES.map((service) => (
+                <div
+                  key={service.title}
+                  className="group flex gap-4 rounded-2xl border border-white/8 bg-white/[0.02] p-5 transition-all duration-300 hover:border-[#7c3aed]/40 hover:bg-[#7c3aed]/5"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7c3aed] to-[#a855f7]">
+                    <service.icon className="size-5 text-white" />
+                  </span>
+                  <div>
+                    <h3 className="text-base font-semibold text-white">{service.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-white/50">{service.body}</p>
                   </div>
-                  <p className="mt-3 text-[13px] leading-relaxed text-muted">{value.body}</p>
                 </div>
-              </Reveal>
-            ))}
+              ))}
+            </div>
+
+            <div className="relative">
+              <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-br from-[#7c3aed]/40 to-[#a855f7]/20" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=900&q=80"
+                alt="Workspace setup"
+                className="relative h-full w-full rounded-3xl object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
