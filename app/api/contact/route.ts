@@ -5,6 +5,16 @@ export const dynamic = "force-dynamic";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
+// Accepts both "name@domain.com" and "Name <name@domain.com>". A malformed
+// CONTACT_FROM_EMAIL would make Resend reject every send, so we fall back to
+// the default sender instead of dropping the notification.
+const SENDER = /^(?:[^<>]*<\s*)?[^\s<>@]+@[^\s<>@]+\.[a-z]{2,}\s*>?$/i;
+
+function senderAddress() {
+  const configured = (process.env.CONTACT_FROM_EMAIL || "").trim();
+  return SENDER.test(configured) ? configured : "Code With Caleb <onboarding@resend.dev>";
+}
+
 type Body = {
   name?: unknown;
   email?: unknown;
@@ -63,7 +73,7 @@ export async function POST(request: Request) {
           Authorization: `Bearer ${resendKey}`,
         },
         body: JSON.stringify({
-          from: process.env.CONTACT_FROM_EMAIL || "Code With Caleb <onboarding@resend.dev>",
+          from: senderAddress(),
           to: [db.profile.email],
           reply_to: entry.email,
           subject: `New enquiry — ${entry.subject}`,

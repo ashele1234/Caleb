@@ -51,7 +51,7 @@ so edits hot-reload. `node_modules` and `.data` live in named volumes.
 | `OPENAI_API_KEY` | optional | Upgrades "Ask Caleb" to an LLM. Without it the assistant answers from a curated, server-side knowledge base built from your own content. |
 | `OPENAI_MODEL` | optional | Defaults to `gpt-4o-mini`. |
 | `RESEND_API_KEY` | optional | Emails contact submissions to the profile address. Without it submissions are still stored and shown in the dashboard inbox. |
-| `CONTACT_FROM_EMAIL` | optional | From address for Resend. |
+| `CONTACT_FROM_EMAIL` | optional | From address for Resend, as `name@domain.com` or `Name <name@domain.com>`. A custom address needs a domain verified in Resend; if it is missing or malformed the route falls back to `Code With Caleb <onboarding@resend.dev>`, which Resend only delivers to the account owner's own address. |
 | `NEXT_PUBLIC_SITE_URL` | optional | Canonical URL used in metadata, sitemap and robots. |
 | `DATA_DIR` | optional | Where the content store lives. Defaults to `./.data`. |
 | `BASE44_PREVIEW_MODE` | sandbox only | Set to `1` by the platform. Enables the Next.js `allowedDevOrigins` entry for the preview proxy; unset in production, so the allowlist stays empty. |
