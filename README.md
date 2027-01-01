@@ -1,4 +1,4 @@
-# Code With Caleb — Jack3D portfolio
+# Code With Caleb — 3D portfolio
 
 An immersive 3D developer portfolio for **Ashele Caleb Olusegun**: a React Three Fiber hero, a
 content-managed project showcase, a blog, a contact inbox, an "Ask Caleb" assistant and a private
