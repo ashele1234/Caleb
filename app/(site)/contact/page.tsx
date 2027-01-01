@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { readDb } from "@/lib/store";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { Reveal } from "@/components/ui/Reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -59,7 +60,7 @@ export default async function ContactPage() {
         </p>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="space-y-3">
+          <Reveal className="space-y-3">
             {details.map((item) => {
               const content = (
                 <>
@@ -108,11 +109,14 @@ export default async function ContactPage() {
               </p>
               <p className="mt-2 text-xs leading-relaxed text-white/50">{profile.availabilityNote}</p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="rounded-3xl border border-white/8 bg-white/[0.02] p-6 sm:p-8">
+          <Reveal
+            delay={0.08}
+            className="rounded-3xl border border-white/8 bg-white/[0.02] p-6 sm:p-8"
+          >
             <ContactForm />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

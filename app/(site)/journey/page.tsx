@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Award } from "lucide-react";
 import { readDb } from "@/lib/store";
+import { Reveal } from "@/components/ui/Reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -66,11 +68,15 @@ export default async function JourneyPage() {
                 <span className="absolute top-1.5 -left-[41px] flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#7c3aed] bg-[#0d0d0d]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#a855f7]" />
                 </span>
-                <span className="inline-flex rounded-full border border-[#7c3aed]/30 bg-[#7c3aed]/10 px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#c084fc] uppercase">
-                  {step.phase}
-                </span>
-                <h3 className="mt-3 text-lg font-bold text-white">{step.title}</h3>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/50">{step.body}</p>
+                <Reveal y={16}>
+                  <span className="inline-flex rounded-full border border-[#7c3aed]/30 bg-[#7c3aed]/10 px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#c084fc] uppercase">
+                    {step.phase}
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold text-white">{step.title}</h3>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/50">
+                    {step.body}
+                  </p>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -82,7 +88,7 @@ export default async function JourneyPage() {
       {/* ------------------------------------------------------------------ */}
       {/* Achievement                                                         */}
       {/* ------------------------------------------------------------------ */}
-      <section className="px-5 pb-20 sm:px-8 md:px-12">
+      <Reveal className="px-5 pb-20 sm:px-8 md:px-12">
         <div className="mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border border-white/8 bg-white/[0.02]">
           <div className="grid gap-0 lg:grid-cols-2">
             <div className="p-8 sm:p-10">
@@ -100,17 +106,18 @@ export default async function JourneyPage() {
               </p>
             </div>
             <div className="relative min-h-[240px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900&q=80"
                 alt="Youth Development Programme — award ceremony"
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-transparent to-transparent lg:bg-gradient-to-l" />
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* ------------------------------------------------------------------ */}
       {/* Certificates                                                        */}
@@ -131,11 +138,12 @@ export default async function JourneyPage() {
                 className="group overflow-hidden rounded-2xl border border-white/8 bg-white/[0.02] transition-all duration-300 hover:border-[#7c3aed]/40"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute top-3 left-3 rounded-full bg-[#0d0d0d]/80 px-2.5 py-1 text-[10px] font-semibold text-white/70 backdrop-blur">
                     {item.year}

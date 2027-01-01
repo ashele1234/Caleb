@@ -4,12 +4,24 @@ import { cookies } from "next/headers";
 export const SESSION_COOKIE = "jack3d_admin";
 const MAX_AGE = 60 * 60 * 12; // 12 hours
 
-function secret(): string {
-  return process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD || "dev-only-insecure-secret";
+/**
+ * The signing secret. There is deliberately no fallback value: a hardcoded
+ * default would let anyone forge an admin cookie on a deployment that forgot
+ * to configure it. Without a secret, admin access stays closed.
+ */
+function secret(): string | null {
+  const value = process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD;
+  return value && value.length >= 8 ? value : null;
+}
+
+export function isAuthConfigured(): boolean {
+  return secret() !== null && Boolean(process.env.ADMIN_PASSWORD);
 }
 
 function sign(payload: string): string {
-  return createHmac("sha256", secret()).update(payload).digest("hex");
+  const key = secret();
+  if (!key) return "";
+  return createHmac("sha256", key).update(payload).digest("hex");
 }
 
 function safeEqual(a: string, b: string): boolean {
@@ -26,16 +38,18 @@ export function checkPassword(candidate: string): boolean {
   return safeEqual(candidate, expected);
 }
 
-export function createSessionToken(): string {
+export function createSessionToken(): string | null {
   const issued = Date.now().toString();
-  return `${issued}.${sign(issued)}`;
+  const mac = sign(issued);
+  return mac ? `${issued}.${mac}` : null;
 }
 
 export function verifySessionToken(token: string | undefined): boolean {
   if (!token) return false;
   const [issued, mac] = token.split(".");
   if (!issued || !mac) return false;
-  if (!safeEqual(mac, sign(issued))) return false;
+  const expected = sign(issued);
+  if (!expected || !safeEqual(mac, expected)) return false;
   const age = Date.now() - Number(issued);
   return Number.isFinite(age) && age >= 0 && age < MAX_AGE * 1000;
 }

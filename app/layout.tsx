@@ -2,10 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Kanit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 
+// Only the weights the design actually uses — every extra weight is another
+// font file the browser has to download before the page settles.
 const display = Kanit({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "900"],
   variable: "--font-display",
   display: "swap",
 });
@@ -61,7 +64,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("jack3d-theme")|
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
@@ -83,7 +86,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className={`${display.variable} ${mono.variable} antialiased`}>
-        <ThemeProvider>{children}</ThemeProvider>
+        <MotionProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </MotionProvider>
       </body>
     </html>
   );

@@ -1,29 +1,26 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { EASE } from "@/components/motion/variants";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
   y?: number;
-  as?: "div" | "section" | "li" | "article";
 };
 
-/** Fade-and-rise on first view. Collapses to a no-op under reduced motion. */
-export function Reveal({ children, className, delay = 0, y = 26 }: RevealProps) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
+/** Fade-and-rise on first view. MotionConfig drops the movement when the OS asks. */
+export function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) {
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.65, delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -56,9 +53,7 @@ export function SectionHeading({
         <span className="mono-label">{label}</span>
       </div>
       <h2 className="headline text-section max-w-3xl">{title}</h2>
-      {intro && (
-        <p className="max-w-xl text-[15px] leading-relaxed text-muted balance">{intro}</p>
-      )}
+      {intro && <p className="max-w-xl text-[15px] leading-relaxed text-muted balance">{intro}</p>}
     </div>
   );
 }

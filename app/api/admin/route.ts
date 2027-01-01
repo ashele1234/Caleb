@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { isAdmin } from "@/lib/auth";
-import { readDb, slugify, uid, writeDb } from "@/lib/store";
+import { dataDir, readDb, slugify, uid, writeDb } from "@/lib/store";
 import type { BlogPost, Database, Project, Testimonial } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -186,7 +186,7 @@ export async function PUT(request: Request) {
 
   const ext = type.split("/")[1]?.replace("jpeg", "jpg") || "jpg";
   const name = `${uid("img")}.${ext}`;
-  const dir = path.join(process.env.DATA_DIR || path.join(process.cwd(), ".data"), "uploads");
+  const dir = path.join(dataDir(), "uploads");
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
 

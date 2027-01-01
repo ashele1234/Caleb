@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { EASE } from "@/components/motion/variants";
 
 type FieldName = "name" | "email" | "subject" | "message";
 
@@ -75,7 +77,12 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-2xl border border-[#7c3aed]/40 bg-[#7c3aed]/10 p-8 text-center">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, ease: EASE }}
+        className="rounded-2xl border border-[#7c3aed]/40 bg-[#7c3aed]/10 p-8 text-center"
+      >
         <CheckCircle2 className="mx-auto size-7 text-[#c084fc]" />
         <h3 className="mt-4 text-base font-semibold text-white">Message received</h3>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-white/50">
@@ -88,7 +95,7 @@ export function ContactForm() {
         >
           Send another
         </button>
-      </div>
+      </motion.div>
     );
   }
 
