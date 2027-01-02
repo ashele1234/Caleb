@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { dataDir } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export async function GET(
   const ext = safe.split(".").pop()?.toLowerCase() || "";
   if (!TYPES[ext]) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-  const dir = path.join(process.env.DATA_DIR || path.join(process.cwd(), ".data"), "uploads");
+  const dir = path.join(dataDir(), "uploads");
   try {
     const file = await fs.readFile(path.join(dir, safe));
     return new NextResponse(new Uint8Array(file), {

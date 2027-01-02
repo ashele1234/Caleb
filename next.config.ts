@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: previewOrigins,
   // The floating dev badge is not part of the site; keep the preview clean.
   devIndicators: false,
-  transpilePackages: ["three"],
   images: {
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },

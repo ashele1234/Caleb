@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Code2, Gauge, LayoutTemplate } from "lucide-react";
 import { readDb } from "@/lib/store";
+import { Reveal } from "@/components/ui/Reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -100,10 +102,12 @@ export default async function AboutPage() {
           <div className="relative mx-auto w-full max-w-[360px]">
             <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#7c3aed]/25 via-transparent to-[#a855f7]/20 blur-2xl" />
             <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-br from-[#7c3aed]/50 to-[#a855f7]/30" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={profile.photo}
               alt={profile.name}
+              width={720}
+              height={900}
+              sizes="(max-width: 1024px) 90vw, 360px"
               className="relative aspect-[4/5] w-full rounded-3xl object-cover"
             />
           </div>
@@ -148,7 +152,7 @@ export default async function AboutPage() {
           </p>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-2">
-            <div className="space-y-4">
+            <Reveal className="space-y-4">
               {SERVICES.map((service) => (
                 <div
                   key={service.title}
@@ -163,14 +167,16 @@ export default async function AboutPage() {
                   </div>
                 </div>
               ))}
-            </div>
+            </Reveal>
 
             <div className="relative">
               <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-br from-[#7c3aed]/40 to-[#a855f7]/20" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=900&q=80"
                 alt="Workspace setup"
+                width={900}
+                height={700}
+                sizes="(max-width: 1024px) 100vw, 45vw"
                 className="relative h-full w-full rounded-3xl object-cover"
               />
             </div>
